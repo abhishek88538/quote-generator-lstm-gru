@@ -1,13 +1,13 @@
 """Streamlit web app for Next-Word Quote Generation using LSTM and GRU."""
 
 import json
-import pickle
 from pathlib import Path
 
 import altair as alt
 import pandas as pd
 import streamlit as st
 
+from numpy_rnn import NumpyRNNModel, SimpleTokenizer
 from text_utils import clean_text, generate_text, predict_next_word_probs
 
 BASE_DIR = Path(__file__).resolve().parent
@@ -85,34 +85,33 @@ st.markdown(
 
 @st.cache_resource(show_spinner="Loading LSTM & GRU models...")
 def load_artifacts():
-    import tensorflow as tf
-
     metrics_path = MODELS_DIR / "metrics.json"
-    tokenizer_path = MODELS_DIR / "tokenizer.pkl"
-    max_len_path = MODELS_DIR / "max_len.pkl"
+    vocab_path = MODELS_DIR / "vocab.json"
 
-    missing = [p.name for p in (metrics_path, tokenizer_path, max_len_path) if not p.exists()]
+    missing = [p.name for p in (metrics_path, vocab_path) if not p.exists()]
     if missing:
         raise FileNotFoundError(
-            f"Missing trained artifacts in models/: {', '.join(missing)}. Run `python train.py` first."
+            f"Missing exported artifacts in models/: {', '.join(missing)}. "
+            "Run `python train.py` then `python export_numpy.py`."
         )
 
     with open(metrics_path, "r", encoding="utf-8") as f:
         metadata = json.load(f)
-    with open(tokenizer_path, "rb") as f:
-        tokenizer = pickle.load(f)
-    with open(max_len_path, "rb") as f:
-        max_len = int(pickle.load(f))
+
+    tokenizer = SimpleTokenizer.from_json(vocab_path)
+    max_len = int(metadata["hyperparameters"]["max_len"])
+    vocab_size = int(metadata["hyperparameters"]["vocab_size"])
 
     models = {}
     for name in ("LSTM", "GRU"):
-        model_rel = metadata["models"][name]["model_file"]
-        model_path = BASE_DIR / model_rel
-        if not model_path.exists():
-            raise FileNotFoundError(f"Missing model file: {model_path}")
-        models[name] = tf.keras.models.load_model(model_path, compile=False)
+        weights_rel = metadata["models"][name].get(
+            "weights_file", f"models/{name.lower()}_weights.npz"
+        )
+        weights_path = BASE_DIR / weights_rel
+        if not weights_path.exists():
+            raise FileNotFoundError(f"Missing weights file: {weights_path}")
+        models[name] = NumpyRNNModel(name, weights_path)
 
-    vocab_size = int(metadata["hyperparameters"]["vocab_size"])
     return models, tokenizer, max_len, vocab_size, metadata
 
 

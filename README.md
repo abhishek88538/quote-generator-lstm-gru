@@ -7,7 +7,7 @@ An interactive deep learning web application built with **TensorFlow/Keras** and
 - **Generate Quote** — Enter any starting phrase (or pick a quick prompt), choose **LSTM** or **GRU**, switch between **Temperature Sampling** and **Greedy (Argmax)** decoding, and view top-K next-word probability bars plus a step-by-step generation trace.
 - **Compare LSTM vs GRU** — Run both architectures side by side on the same seed phrase and compare next-word predictions, confidence scores, perplexity, and generated text.
 - **Training & Architecture** — Explore validation loss and Top-1 / Top-5 accuracy curves, dataset statistics, and hyperparameters loaded dynamically from `models/metrics.json`.
-- **Clean Inference Safeguards** — Masks `<PAD>` and `<OOV>` tokens, normalizes curly quotes/contractions consistently across training and serving (`text_utils.py`), and applies a gentle repetition penalty to prevent looping.
+- **Zero-TensorFlow Inference Runtime** — Models are trained with TensorFlow/Keras (`train.py`) and exported to compressed NumPy weights + JSON vocabulary (`export_numpy.py`), matching Keras output to `< 1e-6` max error. The Streamlit app runs with **zero TensorFlow/Keras/pickle dependencies** in any Python version (3.11/3.12/3.13+) and boots in under a second on Streamlit Community Cloud!
 
 ## Model Performance
 
@@ -41,17 +41,22 @@ Input Tokens (batch, 30)
 
 ```text
 quote-generator-lstm-gru/
-├── app.py                           # Streamlit web application
+├── app.py                           # Streamlit web application (zero-TF runtime)
+├── numpy_rnn.py                     # Pure-NumPy LSTM/GRU forward pass & tokenizer
+├── export_numpy.py                  # Exports .keras models to .npz + vocab.json
 ├── train.py                         # Reproducible LSTM & GRU training script
 ├── text_utils.py                    # Shared cleaning & generation utilities
-├── requirements.txt                 # Deployment dependencies
+├── requirements.txt                 # Lightweight deployment dependencies
 ├── .streamlit/
 │   └── config.toml                  # Dark editorial Streamlit theme
 ├── data/
 │   └── qoute_dataset.csv            # Quotes dataset (3,038 rows)
 ├── models/
-│   ├── lstm_model.keras             # Trained LSTM model (4.08 MB)
-│   ├── gru_model.keras              # Trained GRU model (3.99 MB)
+│   ├── lstm_weights.npz             # Pure-NumPy LSTM weights (3.74 MB)
+│   ├── gru_weights.npz              # Pure-NumPy GRU weights (3.67 MB)
+│   ├── vocab.json                   # JSON vocabulary (80 KB)
+│   ├── lstm_model.keras             # Trained Keras LSTM model (4.08 MB)
+│   ├── gru_model.keras              # Trained Keras GRU model (3.99 MB)
 │   ├── tokenizer.pkl                # Fitted Keras tokenizer
 │   ├── max_len.pkl                  # Context window length (30)
 │   └── metrics.json                 # Training history, metrics, and dataset stats

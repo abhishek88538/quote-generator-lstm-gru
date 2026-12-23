@@ -115,7 +115,9 @@
           0.003,
           0.0015
         ]
-      }
+      },
+      "weights_file": "models/lstm_weights.npz",
+      "weights_size_mb": 3.74
     },
     "GRU": {
       "architecture": "GRU",
@@ -200,7 +202,9 @@
           0.003,
           0.0015
         ]
-      }
+      },
+      "weights_file": "models/gru_weights.npz",
+      "weights_size_mb": 3.67
     }
   },
   "samples": {
