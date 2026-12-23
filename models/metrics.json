@@ -1,0 +1,224 @@
+{
+  "dataset": {
+    "raw_rows": 3038,
+    "usable_quotes": 3024,
+    "unique_authors": 1005,
+    "total_tokens": 88895,
+    "unique_words_raw": 7589,
+    "vocab_size": 5000,
+    "vocab_coverage_pct": 93.72,
+    "max_len": 30,
+    "num_train_samples": 74979,
+    "num_val_samples": 8330,
+    "quote_len_median": 18.0,
+    "quote_len_p90": 54.0,
+    "quote_len_max": 749
+  },
+  "hyperparameters": {
+    "vocab_size": 5000,
+    "max_len": 30,
+    "embedding_dim": 64,
+    "rnn_units": 128,
+    "batch_size": 256,
+    "max_epochs": 18,
+    "learning_rate": 0.003,
+    "val_split": 0.1
+  },
+  "models": {
+    "LSTM": {
+      "architecture": "LSTM",
+      "model_file": "models/lstm_model.keras",
+      "file_size_mb": 4.08,
+      "params": 1063816,
+      "epochs_run": 9,
+      "best_epoch": 6,
+      "train_time_sec": 248.3,
+      "val_loss": 5.6667,
+      "val_accuracy": 0.1226,
+      "val_top5_accuracy": 0.2843,
+      "val_perplexity": 289.09,
+      "history": {
+        "accuracy": [
+          0.0464,
+          0.082,
+          0.1024,
+          0.1154,
+          0.1254,
+          0.1321,
+          0.1395,
+          0.1432,
+          0.152
+        ],
+        "loss": [
+          6.3586,
+          5.8872,
+          5.6378,
+          5.4517,
+          5.2944,
+          5.1636,
+          5.0418,
+          4.937,
+          4.7956
+        ],
+        "top5_acc": [
+          0.1669,
+          0.2122,
+          0.2452,
+          0.2673,
+          0.2832,
+          0.2963,
+          0.3066,
+          0.3152,
+          0.3282
+        ],
+        "val_accuracy": [
+          0.0676,
+          0.0933,
+          0.1035,
+          0.1133,
+          0.1174,
+          0.1226,
+          0.1262,
+          0.1307,
+          0.1316
+        ],
+        "val_loss": [
+          6.1086,
+          5.9123,
+          5.7945,
+          5.7241,
+          5.6872,
+          5.6667,
+          5.667,
+          5.6741,
+          5.6743
+        ],
+        "val_top5_acc": [
+          0.1906,
+          0.2298,
+          0.2549,
+          0.2711,
+          0.2784,
+          0.2843,
+          0.2884,
+          0.2906,
+          0.296
+        ],
+        "learning_rate": [
+          0.003,
+          0.003,
+          0.003,
+          0.003,
+          0.003,
+          0.003,
+          0.003,
+          0.003,
+          0.0015
+        ]
+      }
+    },
+    "GRU": {
+      "architecture": "GRU",
+      "model_file": "models/gru_model.keras",
+      "file_size_mb": 3.99,
+      "params": 1039496,
+      "epochs_run": 8,
+      "best_epoch": 5,
+      "train_time_sec": 156.7,
+      "val_loss": 5.5784,
+      "val_accuracy": 0.1312,
+      "val_top5_accuracy": 0.2935,
+      "val_perplexity": 264.66,
+      "history": {
+        "accuracy": [
+          0.0426,
+          0.0879,
+          0.1145,
+          0.1326,
+          0.145,
+          0.1575,
+          0.1686,
+          0.1927
+        ],
+        "loss": [
+          6.5174,
+          5.8487,
+          5.4831,
+          5.2034,
+          4.9694,
+          4.7579,
+          4.5572,
+          4.2936
+        ],
+        "top5_acc": [
+          0.1612,
+          0.2257,
+          0.2664,
+          0.2962,
+          0.3184,
+          0.338,
+          0.3593,
+          0.3968
+        ],
+        "val_accuracy": [
+          0.0652,
+          0.1024,
+          0.1198,
+          0.1279,
+          0.1312,
+          0.1316,
+          0.1349,
+          0.1351
+        ],
+        "val_loss": [
+          6.1552,
+          5.7904,
+          5.6503,
+          5.5867,
+          5.5784,
+          5.5793,
+          5.6083,
+          5.6035
+        ],
+        "val_top5_acc": [
+          0.1916,
+          0.2505,
+          0.2762,
+          0.2909,
+          0.2935,
+          0.3023,
+          0.3034,
+          0.308
+        ],
+        "learning_rate": [
+          0.003,
+          0.003,
+          0.003,
+          0.003,
+          0.003,
+          0.003,
+          0.003,
+          0.0015
+        ]
+      }
+    }
+  },
+  "samples": {
+    "life is": {
+      "LSTM": "life is a man who was a man who was",
+      "GRU": "life is a man who has been a man who"
+    },
+    "love is the": {
+      "LSTM": "love is the world is a man who was a man",
+      "GRU": "love is the stars and the world is not the stars"
+    },
+    "you must be": {
+      "LSTM": "you must be a man who was a man who was",
+      "GRU": "you must be a girl who has been a girl who"
+    },
+    "the world as": {
+      "LSTM": "the world as the world is a man who was a",
+      "GRU": "the world as a man is a man who has a"
+    }
+  }
+}

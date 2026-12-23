@@ -1,0 +1,28 @@
+# Jupyter / Anaconda artifacts
+.ipynb_checkpoints/
+anaconda_projects/
+*.db
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.venv/
+venv/
+env/
+
+# OS / IDE
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Logs
+*.log
+
+# Legacy untrained root artifact (trained models live in models/)
+/lstm_model.h5
+/max_len.pkl
+/tokenizer.pkl
+
