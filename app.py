@@ -7,7 +7,6 @@ from pathlib import Path
 import altair as alt
 import pandas as pd
 import streamlit as st
-import tensorflow as tf
 
 from text_utils import clean_text, generate_text, predict_next_word_probs
 
@@ -86,6 +85,8 @@ st.markdown(
 
 @st.cache_resource(show_spinner="Loading LSTM & GRU models...")
 def load_artifacts():
+    import tensorflow as tf
+
     metrics_path = MODELS_DIR / "metrics.json"
     tokenizer_path = MODELS_DIR / "tokenizer.pkl"
     max_len_path = MODELS_DIR / "max_len.pkl"

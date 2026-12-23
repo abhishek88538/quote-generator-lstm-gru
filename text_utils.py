@@ -2,9 +2,17 @@
 
 import re
 import numpy as np
-from tensorflow.keras.preprocessing.sequence import pad_sequences
 
 OOV_TOKEN = "<OOV>"
+
+
+def pre_pad_sequence(seq: list[int], max_len: int) -> np.ndarray:
+    """Pre-pad or truncate an integer token sequence to shape (1, max_len)."""
+    arr = np.zeros((1, max_len), dtype=np.int32)
+    if seq:
+        truncated = seq[-max_len:]
+        arr[0, -len(truncated) :] = truncated
+    return arr
 
 
 def clean_text(text: str) -> str:
@@ -55,9 +63,7 @@ def predict_next_word_probs(
     """Predict the next word and return (chosen_word, top_k [(word, prob), ...])."""
     cleaned = clean_text(seed_text)
     seq = tokenizer.texts_to_sequences([cleaned])[0]
-    # Keep only the most recent max_len tokens
-    seq = seq[-max_len:] if max_len > 0 else seq
-    padded = pad_sequences([seq], maxlen=max_len, padding="pre")
+    padded = pre_pad_sequence(seq, max_len)
 
     probs = model.predict(padded, verbose=0)[0].astype(np.float64)
 

@@ -1,5 +1,6 @@
 streamlit>=1.45.0
-tensorflow-cpu>=2.16.0
+tensorflow-cpu>=2.18.0; sys_platform == "linux"
+tensorflow>=2.18.0; sys_platform != "linux"
 numpy>=1.26.0
 pandas>=2.1.0
 altair>=5.0.0
